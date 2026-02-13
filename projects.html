@@ -1,0 +1,100 @@
+---
+layout: default
+title: Projects
+permalink: /projects/
+---
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+
+<script src="https://apps.bdimg.com/libs/jquery/2.1.4/jquery.min.js"></script>
+<script async defer src="https://buttons.github.io/buttons.js"></script>
+
+<script type="text/javascript">
+
+$(function(){
+    $('#vis_teaser').on('click', function(){
+        $('.unimportant').toggleClass('post-hidden')
+   });
+});
+
+$(function(){
+
+  $('.abstract-toggle').on('click', function(){
+      $(this).closest('.post-content-wrapper')
+             .find('.abstract-content')
+             .toggleClass('post-hidden');
+  });
+
+  $('.bibtex-toggle').on('click', function(){
+      $(this).closest('.post-content-wrapper')
+             .find('.bibtex-content')
+             .toggleClass('post-hidden');
+  });
+
+});
+</script>
+
+
+
+<div id="Projects" class="xtitle">Projects</div>
+
+<div class="posts">
+  {% for post in site.posts %}
+    {% if post.type == "project"%}
+      {% if post.highlight%}
+      <article class="post">
+
+        <div class= "teaser-container">
+          <img class="teaser-left"  src="../{{post.teaser}}">
+        </div>
+
+        <div class="post-content-wrapper">
+            <div class= "papertitle entry" >{{ post.title }}</div>
+
+            <div class="entry authors-entry">
+              {{ post.authors }}
+            </div>
+
+            <div class="entry">
+                <i>{{post.publication}}</i> ({{post.year}}).
+            </div>
+
+            <div class="entry user-info">
+              {% if post.abstract %}
+              <a class="links abstract-toggle" href="javascript:void(0);">Description</a>
+              {% endif %}
+
+              {% if post.pdf%}
+               <a class='links' target="_blank" href="../{{ post.pdf }}" rel="paperurl">PDF</a>
+              {% endif %}
+              
+              {% if post.app%}
+               <a class='links' target="_blank" href="{{ post.app }}" rel="paperurl">Web App</a>
+              {% endif %}
+
+              {% if post.demo%}
+               <a class='links' target="_blank" href="{{ post.demo }}" rel="paperurl">Demo</a>
+              {% endif %}
+
+              {% if post.code%}
+              <a class='links' target="_blank" href="{{post.code}}">Source Code</a>
+              {% endif %}
+            </div>
+
+            {% if post.abstract %}
+            <div class="abstract-content post-hidden">
+              {{ post.abstract }}
+            </div>
+            {% endif %}
+
+          </div>
+          <div style ="clear:both"></div>
+      </article>
+      {% endif %}
+    {% endif %}
+  {% endfor %}
+</div>
+
+<a href="{{ site.baseurl }}/" class="link-btn">← Back to Home</a>

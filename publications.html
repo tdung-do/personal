@@ -1,0 +1,107 @@
+---
+layout: default
+title: Publications
+permalink: /publications/
+---
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+
+<script src="https://apps.bdimg.com/libs/jquery/2.1.4/jquery.min.js"></script>
+<script async defer src="https://buttons.github.io/buttons.js"></script>
+
+<script type="text/javascript">
+
+$(function(){
+    $('#vis_teaser').on('click', function(){
+        $('.unimportant').toggleClass('post-hidden')
+   });
+});
+
+$(function(){
+
+  $('.abstract-toggle').on('click', function(){
+      $(this).closest('.post-content-wrapper')
+             .find('.abstract-content')
+             .toggleClass('post-hidden');
+  });
+
+  $('.bibtex-toggle').on('click', function(){
+      $(this).closest('.post-content-wrapper')
+             .find('.bibtex-content')
+             .toggleClass('post-hidden');
+  });
+
+});
+</script>
+
+
+<div id="Publications" class='xtitle' > Publications
+  <!-- <a style="font-size: 14px; font-family: 'Space Mono', monospace;" href="https://gvclab.github.io/research/" >[Full Publications] </a> 
+  <span style="color:#333;font-size: 14px; font-family: 'Space Mono', monospace; "> (🧑‍💻 Co-first, 📮 Corresponding) </span> -->
+</div>
+<div class="intro-text" >
+    You can also visit my <a target="_blank" href="https://scholar.google.com/citations?user=vrptViwAAAAJ&hl=vi&oi=ao">Google Scholar</a> for a list of my publications.
+</div>
+<div class="posts">
+  {% for post in site.posts %}
+    {% if post.type == "publication"%}
+    <article class="post">
+
+      <div class= "teaser-container">
+        <img class="teaser-left"  src="../{{post.teaser}}">
+      </div>
+
+      <div class="post-content-wrapper">
+        <div class= "papertitle entry" >{{ post.title }}</div>
+
+        <div class="entry authors-entry">
+          {{ post.authors }}
+        </div>
+
+        <div class="entry">
+            <i>{{post.publication}}</i> ({{post.year}}).
+            {% if post.pages%}
+              Pages {{post.pages}}
+            {% endif %}
+        </div>
+
+        <div class="entry user-info">
+          {% if post.abstract %}
+          <a class="links abstract-toggle" href="javascript:void(0);">Abstract</a>
+          {% endif %}
+
+          {% if post.bibtex %}
+          <a class="links bibtex-toggle" href="javascript:void(0);">BibTex</a>
+          {% endif %}
+
+          {% if post.publisher_url%}
+          <a class='links' target="_blank" href="{{ post.publisher_url }}" rel="paperurl">Publisher page</a>
+          {% endif %}
+
+          {% if post.pdf%}
+          <a class='links' target="_blank" href="{{ post.pdf }}" rel="paperurl">PDF</a>
+          {% endif %}
+
+          </div>
+          {% if post.abstract %}
+          <div class="abstract-content post-hidden">
+            {{ post.abstract }}
+          </div>
+          {% endif %}
+
+          {% if post.bibtex %}
+          <div class="bibtex-content post-hidden">
+            <pre>{{ post.bibtex }}</pre>
+          </div>
+          {% endif %}
+        </div>
+      <div style ="clear:both"></div>
+    </article>
+    {% endif %}
+  {% endfor %}
+</div>
+
+
+<a href="{{ site.baseurl }}/" class="link-btn">← Back to Home</a>
